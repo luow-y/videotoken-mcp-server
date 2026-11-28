@@ -9,18 +9,29 @@ Let **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, or **Antigrav
 
 ---
 
-## Live USD Pricing Highlights
+## Live USD Pricing & Official Discounts
 
 > Live rates are always publicly verifiable at [`GET https://video-token.cc/api/pricing`](https://video-token.cc/api/pricing) and side-by-side at **[video-token.cc/compare](https://video-token.cc/compare)**.
 
-| Model | Public Model ID | 480p / sec | 720p / sec | 1080p / sec | 5s 720p Clip |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Seedance 2.5 Value** | `dreamina-seedance-2-5-cheap` | `$0.0485` | `$0.0818` | — | **`$0.41`** |
-| **Seedance 2.0 Value** | `dreamina-seedance-2-0-cheap` | `$0.0303` | `$0.0485` | — | **`$0.24`** |
-| **Alibaba Wan 3.0** | `wan3.0-video` | `$0.0205` | `$0.0409` | `$0.0818` | **`$0.20`** |
-| **Alibaba Wan 3.0 Prime** | `wan3.0-video-prime` | `$0.0409` | `$0.0818` | `$0.1636` | **`$0.41`** |
+### Per-Second Video Models (Value & Alibaba Wan 3.0)
 
-- Official token-billed **Seedance 2.5 / 2.0** & **Dreamina Official** tiers (`doubao-seedance-2-5-260628`, `dreamina-seedance-2-5`, etc.) are also available with native 1080p and Volcengine Ark v3 support.
+| Model | Public Model ID | 480p / sec | 720p / sec | 1080p / sec | 5s 720p Clip | Discount vs Official |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Seedance 2.5 Value** | `dreamina-seedance-2-5-cheap` | `$0.0485` | `$0.0818` | — | **`$0.41`** | **60% OFF (4折)** · Up to 82% off fal.ai |
+| **Seedance 2.5 Flash Value** | `dreamina-seedance-2-5-flash-cheap` | `$0.0303` | `$0.0485` | — | **`$0.24`** | **60% OFF (4折)** |
+| **Seedance 2.0 Value** | `dreamina-seedance-2-0-cheap` | `$0.0303` | `$0.0485` | — | **`$0.24`** | **60% OFF (4折)** |
+| **Alibaba Wan 3.0** | `wan3.0-video` | `$0.0205` | `$0.0409` | `$0.0818` | **`$0.20`** | **55% OFF (4.5折 vs Alibaba Cloud)** |
+| **Alibaba Wan 3.0 Prime** | `wan3.0-video-prime` | `$0.0409` | `$0.0818` | `$0.1636` | **`$0.41`** | **40% OFF (6折 vs Alibaba Cloud)** |
+
+### Official Token-Billed Seedance Models (1080p / 4K / Ark v3)
+
+| Model | Public Model ID | 480p / 720p (USD / 1M Output Tokens) | 1080p (USD / 1M Output Tokens) | BytePlus Official Rate | Discount vs Official |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Doubao Seedance 2.5** | `doubao-seedance-2-5-260628` | `$7.64` (`$4.58` w/ ref video) | `$8.40` (`$5.02` w/ ref video) | `$10.70` / `$11.70` | **~28% OFF (7.14–7.18折)** |
+| **Doubao Seedance 2.5 Flash** | `doubao-seedance-2-5-flash-261115` | `$5.02` (`$3.05` w/ ref video) | — | `$7.00` | **~28% OFF (7.1–7.2折)** |
+| **Doubao Seedance 2.0** | `doubao-seedance-2-0-260128` | `$5.02` (`$3.05` w/ ref video) | `$5.56` (`$3.38` w/ ref video) | `$7.00` / `$7.70` | **~28% OFF (7.1–7.2折)** |
+| **Dreamina Seedance 2.5 Official** | `dreamina-seedance-2-5` | `$7.81` (`$4.67` w/ ref video) | `$8.54` (`$5.11` w/ ref video) | `$10.70` / `$11.70` | **27% OFF (7.3折)** |
+
 - Pay-as-you-go USD billing · Automatic reservation refund on failed or timed-out tasks · Browser **[Online Studio](https://video-token.cc/studio)** sharing the same balance.
 
 ---
