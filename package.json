@@ -1,0 +1,40 @@
+{
+  "name": "videotoken-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for VideoToken AI Video Generation API (Seedance 2.5, Seedance 2.0, Dreamina, Alibaba Wan 3.0) with live USD pricing lookup and cost estimation.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "videotoken-mcp-server": "./bin/videotoken-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "videotoken",
+    "seedance",
+    "seedance-2.5",
+    "wan-3.0",
+    "ai-video",
+    "text-to-video",
+    "image-to-video"
+  ],
+  "homepage": "https://video-token.cc",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luow-y/videotoken-mcp-server.git"
+  },
+  "scripts": {
+    "start": "node ./bin/videotoken-mcp.mjs",
+    "test": "node ./test/smoke.mjs"
+  }
+}
