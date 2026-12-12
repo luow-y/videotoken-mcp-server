@@ -3,40 +3,54 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-pink.svg)](./LICENSE)
 [![Node.js 18+](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 
-A zero-dependency **Model Context Protocol (MCP)** server for **[VideoToken](https://video-token.cc)** — the unified AI video generation API for **Seedance 2.5**, **Seedance 2.0**, **Dreamina**, and **Alibaba Wan 3.0**.
+A zero-dependency **Model Context Protocol (MCP)** server for **[VideoToken](https://video-token.cc)** — the unified AI video generation API for **Alibaba Wan 3.0**, **Alibaba HappyWan (Wan 4.0 / HappyHorse 1.0–1.1)**, **ByteDance Seedance 2.5**, and **Seedance 2.0**.
 
-Let **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, or **Antigravity** inspect live USD video pricing, estimate batch generation costs, generate 480p–1080p AI videos, poll async tasks, and download MP4 outputs directly from your editor.
+Let **OpenCode**, **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, or **Antigravity** inspect live USD video pricing, estimate batch generation costs, generate 480p–4K AI videos, poll async tasks, and download Cloudflare R2 MP4 outputs directly from your editor.
 
 ---
 
-## Live USD Pricing & Official Discounts
+## Live Discounted USD Pricing (December 2026)
 
-> Live rates are always publicly verifiable at [`GET https://video-token.cc/api/pricing`](https://video-token.cc/api/pricing) and side-by-side at **[video-token.cc/compare](https://video-token.cc/compare)**.
+> Live rates are always publicly verifiable at [`GET https://video-token.cc/api/pricing`](https://video-token.cc/api/pricing), [`/llms.txt`](https://video-token.cc/llms.txt), and side-by-side at **[video-token.cc/compare](https://video-token.cc/compare)**.
 
-### Per-Second Video Models (Value & Alibaba Wan 3.0)
+### Per-Second Video Models (Cloudflare R2 CDN · From $1 · Zero Subscription)
 
 | Model | Public Model ID | 480p / sec | 720p / sec | 1080p / sec | 5s 720p Clip | Discount vs Official |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Seedance 2.5 Value** | `dreamina-seedance-2-5-cheap` | `$0.0485` | `$0.0818` | — | **`$0.41`** | **60% OFF (4折)** · Up to 82% off fal.ai |
-| **Seedance 2.5 Flash Value** | `dreamina-seedance-2-5-flash-cheap` | `$0.0303` | `$0.0485` | — | **`$0.24`** | **60% OFF (4折)** |
-| **Seedance 2.0 Value** | `dreamina-seedance-2-0-cheap` | `$0.0303` | `$0.0485` | — | **`$0.24`** | **60% OFF (4折)** |
-| **Alibaba Wan 3.0** | `wan3.0-video` | `$0.0205` | `$0.0409` | `$0.0818` | **`$0.20`** | **55% OFF (4.5折 vs Alibaba Cloud)** |
-| **Alibaba Wan 3.0 Prime** | `wan3.0-video-prime` | `$0.0409` | `$0.0818` | `$0.1636` | **`$0.41`** | **40% OFF (6折 vs Alibaba Cloud)** |
+| **Alibaba Wan 3.0** | `wan3.0-video` | `$0.0225` | `$0.045` | `$0.09` | **`$0.23`** | **55% OFF** Alibaba Cloud list (`$22.50` / 100 clips) |
+| **Alibaba Wan 3.0 Prime** | `wan3.0-video-prime` | `$0.0374` | `$0.077` | `$0.154` | **`$0.39`** | **45% OFF** Alibaba Cloud list |
+| **Alibaba HappyWan (Wan 4.0)** | `happywan` | `$0.025` | `$0.05` | `$0.10` | **`$0.25`** | **50% OFF** · 4–45s single-pass, 70 refs |
+| **Seedance 2.5 Flash** | `seedance-2-5-flash` | `$0.0352` | `$0.0756` | — | **`$0.38`** | **50% OFF** BytePlus official USD |
+| **Seedance 2.5 Pro** | `seedance-2-5` | `$0.0538` | `$0.1156` | `$0.2843` (`$0.4569` 4K) | **`$0.58`** | **50% OFF** BytePlus · Draft Mode & 4K |
 
-### Official Token-Billed Seedance Models (1080p / 4K / Ark v3)
+### Official Token-Billed Seedance Models (Ark v3 Compatible)
 
-| Model | Public Model ID | 480p / 720p (USD / 1M Output Tokens) | 1080p (USD / 1M Output Tokens) | BytePlus Official Rate | Discount vs Official |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Doubao Seedance 2.5** | `doubao-seedance-2-5-260628` | `$7.64` (`$4.58` w/ ref video) | `$8.40` (`$5.02` w/ ref video) | `$10.70` / `$11.70` | **~28% OFF (7.14–7.18折)** |
-| **Doubao Seedance 2.5 Flash** | `doubao-seedance-2-5-flash-261115` | `$5.02` (`$3.05` w/ ref video) | — | `$7.00` | **~28% OFF (7.1–7.2折)** |
-| **Doubao Seedance 2.0** | `doubao-seedance-2-0-260128` | `$5.02` (`$3.05` w/ ref video) | `$5.56` (`$3.38` w/ ref video) | `$7.00` / `$7.70` | **~28% OFF (7.1–7.2折)** |
-| **Dreamina Seedance 2.5 Official** | `dreamina-seedance-2-5` | `$7.81` (`$4.67` w/ ref video) | `$8.54` (`$5.11` w/ ref video) | `$10.70` / `$11.70` | **27% OFF (7.3折)** |
+| Model | Public Model ID | 480p / 720p (USD / 1M Tokens) | BytePlus Official Rate | Discount vs Official |
+| :--- | :--- | :---: | :---: | :--- |
+| **Doubao Seedance 2.5** | `doubao-seedance-2-5-260628` | `$7.704` (`$4.608` w/ ref video) | `$10.70` / `$6.40` | **28% OFF** |
+| **Doubao Seedance 2.5 Flash** | `doubao-seedance-2-5-flash-261115` | `$5.04` (`$3.096` w/ ref video) | `$7.00` / `$4.30` | **28% OFF** |
 
-- Pay-as-you-go USD billing · Automatic reservation refund on failed or timed-out tasks · Browser **[Online Studio](https://video-token.cc/studio)** sharing the same balance.
+- Pay-as-you-go USD from `$1` (Card, Apple Pay, Google Pay, Alipay, WeChat Pay, USDT) · Balances never expire · **100% automatic refunds** on failed/timed-out tasks · Unlimited concurrency.
+- Commercial solution pages: [Image-to-Video API](https://video-token.cc/solutions/image-to-video-api) · [Bulk Video Generator](https://video-token.cc/solutions/bulk-video-generator) · [Product Photo to Video](https://video-token.cc/solutions/product-photo-to-video) · [Cost Calculator](https://video-token.cc/tools/ai-video-api-cost-calculator).
 
 ---
 
-## Quick Setup (Claude Code / Cursor / Claude Desktop)
+## Quick Setup (OpenCode / Cursor / Claude Code / Claude Desktop)
+
+### OpenCode (`opencode.json`)
+```json
+{
+  "mcp": {
+    "videotoken": {
+      "type": "local",
+      "command": ["npx", "-y", "github:luow-y/videotoken-mcp-server"],
+      "environment": {
+        "VIDEOTOKEN_API_KEY": "vt_live_your_key"
+      }
+    }
+  }
+}
+```
 
 1. Get an API key at **[https://video-token.cc/keys](https://video-token.cc/keys)** *(Note: `list_video_models` and `estimate_video_cost` work even without an API key)*.
 2. Add the server to your MCP config:
@@ -94,6 +108,6 @@ Or run locally from a cloned repo:
 
 - Website & Online Studio: [https://video-token.cc](https://video-token.cc) · [https://video-token.cc/studio](https://video-token.cc/studio)
 - Live Models & Pricing: [https://video-token.cc/models](https://video-token.cc/models)
-- Pricing Comparison vs fal.ai / WaveSpeed / Kie.ai: [https://video-token.cc/compare](https://video-token.cc/compare)
+- Pricing Comparison vs BytePlus / Alibaba Cloud / fal.ai: [https://video-token.cc/compare](https://video-token.cc/compare)
 - Full API Documentation: [https://video-token.cc/docs](https://video-token.cc/docs)
 - LLM Reference: [https://video-token.cc/llms.txt](https://video-token.cc/llms.txt)
