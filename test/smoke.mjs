@@ -45,7 +45,7 @@ try {
 
   const est = await call(4, 'tools/call', {
     name: 'estimate_video_cost',
-    arguments: { model: 'dreamina-seedance-2-5-cheap', resolution: '720p', duration_seconds: 5, clips: 10 },
+    arguments: { model: 'wan3.0-video', resolution: '720p', duration_seconds: 5, clips: 10 },
   });
   const parsedEst = JSON.parse(est.result.content[0].text);
   assert.equal(parsedEst.billing, 'per_second');
@@ -54,7 +54,7 @@ try {
   console.log('MCP_SMOKE_PASSED', {
     tools: tools.result.tools.map((t) => t.name),
     wanModels: parsedList.count,
-    seedance10x5sUSD: parsedEst.estimated_total_usd,
+    wan30_10x5sUSD: parsedEst.estimated_total_usd,
   });
 } finally {
   child.kill();
