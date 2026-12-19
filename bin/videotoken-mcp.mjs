@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import readline from 'node:readline';
 
-const SERVER_INFO = { name: 'videotoken-mcp-server', version: '1.0.0' };
+const SERVER_INFO = { name: 'videotoken-mcp-server', version: '1.1.0' };
 const PROTOCOL_VERSION = '2024-11-05';
 const BASE_URL = (process.env.VIDEOTOKEN_BASE_URL || 'https://video-token.cc').replace(/\/+$/, '');
 
@@ -57,13 +57,13 @@ const TOOLS = [
   {
     name: 'list_video_models',
     description:
-      'Fetch live published AI video models and USD pricing from VideoToken (Seedance 2.5, Seedance 2.0, Dreamina, Alibaba Wan 3.0). No API key required.',
+      'Fetch live published AI video models and USD pricing from VideoToken (Seedance 2.6, Seedance 2.6 Flash, HappyWan 4-45s, Seedance 2.5, Alibaba Wan 3.0). No API key required.',
     inputSchema: {
       type: 'object',
       properties: {
         query: {
           type: 'string',
-          description: 'Optional substring filter by model ID or display name (e.g. "seedance", "wan", "2-5").',
+          description: 'Optional substring filter by model ID or display name (e.g. "seedance-2-6", "happywan", "wan").',
         },
         billing: {
           type: 'string',
@@ -83,11 +83,11 @@ const TOOLS = [
       properties: {
         model: {
           type: 'string',
-          description: 'Public VideoToken model ID (e.g. "dreamina-seedance-2-5-cheap" or "wan3.0-video").',
+          description: 'Public VideoToken model ID (e.g. "seedance-2-6", "seedance-2-6-flash", "happywan", or "wan3.0-video").',
         },
         resolution: {
           type: 'string',
-          description: 'Target resolution such as "480p", "720p", or "1080p". Defaults to model first available spec.',
+          description: 'Target resolution such as "480p", "720p", "1080p", or "4k". Defaults to model first available spec.',
         },
         duration_seconds: {
           type: 'number',
@@ -103,14 +103,14 @@ const TOOLS = [
   {
     name: 'generate_video',
     description:
-      'Submit an asynchronous AI video generation task to VideoToken (supports Seedance 2.5/2.0, Dreamina, and Alibaba Wan 3.0). Requires VIDEOTOKEN_API_KEY.',
+      'Submit an asynchronous AI video generation task to VideoToken (supports Seedance 2.6 / 2.6 Flash, HappyWan, Seedance 2.5, and Alibaba Wan 3.0). Requires VIDEOTOKEN_API_KEY.',
     inputSchema: {
       type: 'object',
       required: ['model', 'prompt'],
       properties: {
         model: {
           type: 'string',
-          description: 'Public model ID from list_video_models (e.g. "dreamina-seedance-2-5-cheap", "wan3.0-video").',
+          description: 'Public model ID from list_video_models (e.g. "seedance-2-6", "seedance-2-6-flash", "happywan", "wan3.0-video").',
         },
         prompt: {
           type: 'string',
@@ -118,20 +118,20 @@ const TOOLS = [
         },
         duration: {
           type: 'integer',
-          description: 'Video duration in whole seconds (e.g. 5 or 10). Defaults to 5.',
+          description: 'Video duration in whole seconds (e.g. 4..30 for Seedance 2.6, 4..45 for HappyWan). Defaults to 5.',
         },
         resolution: {
           type: 'string',
-          description: 'Output resolution tier (e.g. "480p", "720p", "1080p"). Defaults to "720p".',
+          description: 'Output resolution tier (e.g. "720p", "1080p", "4k" for Seedance 2.6; "480p"-"1080p" for Wan/HappyWan). Defaults to "720p".',
         },
         ratio: {
           type: 'string',
-          description: 'Optional aspect ratio (e.g. "16:9", "9:16", "1:1") when supported by the model.',
+          description: 'Aspect ratio (e.g. "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"). Explicit ratio required on Seedance 2.6.',
         },
         protocol: {
           type: 'string',
-          enum: ['videos', 'newapi', 'ark'],
-          description: 'Endpoint format: "videos" (/v1/videos, default for Wan & Seedance Value), "newapi" (/v1/video/generations), or "ark" (/api/v3/contents/generations/tasks).',
+          enum: ['native', 'videos', 'newapi', 'ark'],
+          description: 'Endpoint format: "native" (/v1/videos/generations, auto-selected for seedance-2-6* & seedance-2-5*), "videos" (/v1/videos, default for Wan/HappyWan), "newapi" (/v1/video/generations), or "ark" (/api/v3/contents/generations/tasks).',
         },
       },
     },
@@ -150,8 +150,8 @@ const TOOLS = [
         },
         protocol: {
           type: 'string',
-          enum: ['videos', 'newapi', 'ark'],
-          description: 'Protocol used when submitting the task (defaults to "videos").',
+          enum: ['native', 'videos', 'newapi', 'ark'],
+          description: 'Protocol used when submitting the task ("native" polls /v1/tasks/{id}; defaults to "videos").',
         },
       },
     },
@@ -256,11 +256,24 @@ async function handleToolCall(name, args = {}) {
     const prompt = String(args.prompt || '').trim();
     const duration = Number(args.duration || 5);
     const resolution = String(args.resolution || '720p').toLowerCase();
-    const protocol = args.protocol || (/^(doubao-seedance|dreamina-seedance-2-[05](?!.*cheap))/.test(modelID) ? 'newapi' : 'videos');
+    const protocol = args.protocol || (
+      /^seedance-2-[56]/.test(modelID) ? 'native'
+        : /^(doubao-seedance|dreamina-seedance-2-[05](?!.*cheap))/.test(modelID) ? 'newapi'
+        : 'videos'
+    );
 
     let path = '/v1/videos';
     let payload;
-    if (protocol === 'ark') {
+    if (protocol === 'native') {
+      path = '/v1/videos/generations';
+      payload = {
+        model: modelID,
+        resolution,
+        ratio: String(args.ratio || '16:9'),
+        duration,
+        content: [{ type: 'text', text: prompt }],
+      };
+    } else if (protocol === 'ark') {
       path = '/api/v3/contents/generations/tasks';
       payload = { model: modelID, content: [{ type: 'text', text: prompt }], resolution, duration };
       if (args.ratio) payload.ratio = String(args.ratio);
@@ -294,11 +307,13 @@ async function handleToolCall(name, args = {}) {
     const apiKey = requireApiKey();
     const id = encodeURIComponent(String(args.task_id || '').trim());
     const protocol = args.protocol || 'videos';
-    const path = protocol === 'ark'
-      ? `/api/v3/contents/generations/tasks/${id}`
-      : protocol === 'newapi'
-        ? `/v1/video/generations/${id}`
-        : `/v1/videos/${id}`;
+    const path = protocol === 'native'
+      ? `/v1/tasks/${id}`
+      : protocol === 'ark'
+        ? `/api/v3/contents/generations/tasks/${id}`
+        : protocol === 'newapi'
+          ? `/v1/video/generations/${id}`
+          : `/v1/videos/${id}`;
     const res = await fetch(`${BASE_URL}${path}`, {
       headers: { Authorization: `Bearer ${apiKey}` },
     });

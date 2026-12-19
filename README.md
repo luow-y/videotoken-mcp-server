@@ -4,7 +4,7 @@
 [![Node.js 18+](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
 [![Glama MCP Score](https://glama.ai/mcp/servers/luow-y/videotoken-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/luow-y/videotoken-mcp-server)
 
-A zero-dependency **Model Context Protocol (MCP)** server for **[VideoToken](https://video-token.cc)** — the unified AI video generation API for **Alibaba Wan 3.0**, **Alibaba HappyWan (Wan 4.0 / HappyHorse 1.0–1.1)**, **ByteDance Seedance 2.5**, and **Seedance 2.0**.
+A zero-dependency **Model Context Protocol (MCP)** server for **[VideoToken](https://video-token.cc)** — the unified AI video generation API for **ByteDance Seedance 2.6 & 2.6 Flash (NEW · 50% OFF)**, **Alibaba Wan 3.0**, **Alibaba HappyWan (Wan 4.0 / HappyHorse 1.0–1.1)**, **Seedance 2.5**, and **Seedance 2.0**.
 
 Let **OpenCode**, **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, or **Antigravity** inspect live USD video pricing, estimate batch generation costs, generate 480p–4K AI videos, poll async tasks, and download Cloudflare R2 MP4 outputs directly from your editor.
 
@@ -18,6 +18,8 @@ Let **OpenCode**, **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**,
 
 | Model | Public Model ID | 480p / sec | 720p / sec | 1080p / sec | 5s 720p Clip | Discount vs Official |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **NEW · Seedance 2.6 Flash** | `seedance-2-6-flash` | — | `$0.07992` | `$0.19926` | **`$0.40`** | **50% OFF** BytePlus · 4–30s, 20 refs, R2 CDN |
+| **NEW · Seedance 2.6 Flagship** | `seedance-2-6` | — | `$0.12204` | `$0.30132` (`$0.486` 4K) | **`$0.61`** | **50% OFF** BytePlus · Native 4K, 4–30s, 50 refs |
 | **Alibaba Wan 3.0** | `wan3.0-video` | `$0.0225` | `$0.045` | `$0.09` | **`$0.225`** | **55% OFF** Alibaba Cloud list (`$22.50` / 100 clips) |
 | **Alibaba Wan 3.0 Prime** | `wan3.0-video-prime` | `$0.0374` | `$0.077` | `$0.154` | **`$0.385`** | **45% OFF** Alibaba Cloud list |
 | **Alibaba HappyWan (Wan 4.0)** | `happywan` | `$0.025` | `$0.05` | `$0.10` | **`$0.25`** | **50% OFF** · 4–45s single-pass, 70 refs |
@@ -107,7 +109,8 @@ Or run locally from a cloned repo:
 
 ## Links
 
-- Website & Online Studio: [https://video-token.cc](https://video-token.cc) · [https://video-token.cc/studio](https://video-token.cc/studio)
+- Website & Online Studio: [https://video-token.cc](https://video-token.cc) · [https://video-token.cc/studio?model=seedance-2-6](https://video-token.cc/studio?model=seedance-2-6)
+- Seedance 2.6 50%-OFF Pricing & Guide: [https://video-token.cc/compare/seedance-2-6-api-pricing](https://video-token.cc/compare/seedance-2-6-api-pricing) · [https://video-token.cc/blog/seedance-2-6-api-python-curl-guide](https://video-token.cc/blog/seedance-2-6-api-python-curl-guide)
 - Live Models & Pricing: [https://video-token.cc/models](https://video-token.cc/models)
 - Pricing Comparison vs BytePlus / Alibaba Cloud / fal.ai: [https://video-token.cc/compare](https://video-token.cc/compare)
 - Full API Documentation: [https://video-token.cc/docs](https://video-token.cc/docs)
